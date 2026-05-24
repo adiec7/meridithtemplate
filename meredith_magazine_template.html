@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF7F2;
+    --blush: #F0E6DC;
+    --dusty-rose: #C9A89A;
+    --mauve: #9E7A78;
+    --deep-wine: #5C3A3A;
+    --warm-charcoal: #2A2220;
+    --sage: #8A9E8A;
+    --gold: #C4A96A;
+    --gold-light: #E8D9B5;
+    --text-body: #3D2E2C;
+    --text-muted: #8A7070;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--dusty-rose);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav-links li { cursor: pointer; transition: color 0.3s; }
+  .nav-links li:hover { color: var(--mauve); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--deep-wine);
+    text-align: center;
+    flex: 1;
+  }
+
+  .nav-logo span {
+    font-style: italic;
+    color: var(--mauve);
+    font-size: 0.7em;
+    display: block;
+    letter-spacing: 0.3em;
+    font-weight: 300;
+    margin-top: -0.2rem;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-text-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3.5rem 5rem 4rem;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .hero-text-side::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 10%;
+    bottom: 10%;
+    width: 0.5px;
+    background: var(--dusty-rose);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 0.5px;
+    background: var(--dusty-rose);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.2rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep-wine);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--mauve);
+  }
+
+  .hero-excerpt {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    max-width: 38ch;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-wine);
+    cursor: pointer;
+    transition: gap 0.3s;
+    width: fit-content;
+  }
+
+  .hero-cta::after {
+    content: '→';
+    font-size: 14px;
+    transition: transform 0.3s;
+  }
+
+  .hero-cta:hover { gap: 1.2rem; }
+  .hero-cta:hover::after { transform: translateX(4px); }
+
+  .hero-cta-line {
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  .hero-image-side {
+    position: relative;
+    background: var(--blush);
+    overflow: hidden;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #E8D5C8 0%, #D4B9AB 40%, #C4A08E 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem;
+  }
+
+  .hero-image-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--deep-wine);
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 28ch;
+    padding: 1.5rem;
+    border-left: 1.5px solid var(--gold);
+    background: rgba(250,247,242,0.5);
+    backdrop-filter: blur(6px);
+  }
+
+  .issue-tag {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    background: rgba(250,247,242,0.9);
+    padding: 0.5rem 1rem;
+    border: 0.5px solid var(--dusty-rose);
+  }
+
+  /* PILLARS STRIP */
+  .pillars-strip {
+    background: var(--deep-wine);
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pillars-strip::-webkit-scrollbar { display: none; }
+
+  .pillar-item {
+    flex: 1;
+    min-width: 120px;
+    padding: 1.1rem 1.5rem;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border-right: 0.5px solid rgba(196,169,106,0.2);
+    cursor: pointer;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+
+  .pillar-item:last-child { border-right: none; }
+  .pillar-item:hover { background: rgba(255,255,255,0.05); color: var(--gold); }
+  .pillar-item.active { background: rgba(196,169,106,0.12); color: var(--gold); }
+
+  /* FEATURE GRID */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--dusty-rose);
+    opacity: 0.5;
+  }
+
+  .feature-section {
+    padding: 4.5rem 4rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2px;
+    background: var(--dusty-rose);
+    border: 2px solid var(--dusty-rose);
+  }
+
+  .feature-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover { background: var(--blush); }
+
+  .feature-card.large {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 480px;
+    background: linear-gradient(180deg, #D4B5A8 0%, #B89085 50%, #8A6B65 100%);
+    color: var(--white);
+    padding: 2.5rem;
+  }
+
+  .feature-card.large:hover { filter: brightness(1.05); }
+
+  .card-category {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 0.8rem;
+  }
+
+  .feature-card.large .card-category {
+    color: var(--gold-light);
+    opacity: 0.85;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--deep-wine);
+    margin-bottom: 0.8rem;
+  }
+
+  .feature-card.large .card-title {
+    font-size: 2.2rem;
+    color: var(--white);
+  }
+
+  .card-excerpt {
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .feature-card.large .card-excerpt {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .card-read-more {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .feature-card.large .card-read-more { color: var(--gold-light); }
+
+  .card-read-more::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .feature-card:hover .card-read-more::after { transform: translateX(4px); }
+
+  .small-image-placeholder {
+    width: 100%;
+    height: 120px;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--dusty-rose) 100%);
+  }
+
+  /* SOUL FOOD SECTION */
+  .soul-section {
+    padding: 5rem 4rem;
+    background: var(--deep-wine);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .soul-left .overline {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .soul-left .overline::before {
+    content: '';
+    width: 25px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  .soul-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .soul-title em { font-style: italic; color: var(--gold-light); }
+
+  .soul-body {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: rgba(250,247,242,0.65);
+    margin-bottom: 2rem;
+  }
+
+  .soul-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 0.5px solid var(--gold);
+    padding-bottom: 0.3rem;
+    cursor: pointer;
+  }
+
+  .soul-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+  }
+
+  .soul-article {
+    padding: 1.6rem 0;
+    border-bottom: 0.5px solid rgba(196,169,106,0.2);
+    cursor: pointer;
+  }
+
+  .soul-article:first-child { border-top: 0.5px solid rgba(196,169,106,0.2); }
+
+  .soul-article-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(196,169,106,0.2);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .soul-article-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    transition: color 0.3s;
+  }
+
+  .soul-article:hover .soul-article-title { color: var(--gold-light); }
+
+  .soul-article-meta {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    padding: 4rem;
+    background: var(--blush);
+    text-align: center;
+    border-top: 0.5px solid var(--dusty-rose);
+    border-bottom: 0.5px solid var(--dusty-rose);
+  }
+
+  .newsletter-overline {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--deep-wine);
+    margin-bottom: 0.8rem;
+  }
+
+  .newsletter-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    max-width: 45ch;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    border: 0.5px solid var(--dusty-rose);
+    background: var(--white);
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.2rem;
+    border: none;
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-body);
+    letter-spacing: 0.05em;
+    outline: none;
+  }
+
+  .newsletter-form input::placeholder { color: var(--text-muted); }
+
+  .newsletter-form button {
+    padding: 1rem 1.5rem;
+    background: var(--deep-wine);
+    color: var(--cream);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .newsletter-form button:hover { background: var(--mauve); }
+
+  /* ROW OF SMALL CARDS */
+  .curated-section {
+    padding: 4.5rem 4rem;
+  }
+
+  .curated-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .curated-card {
+    cursor: pointer;
+  }
+
+  .curated-image {
+    height: 200px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--dusty-rose) 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .curated-card:nth-child(2) .curated-image { background: linear-gradient(135deg, #D4E0D4 0%, #8A9E8A 100%); }
+  .curated-card:nth-child(3) .curated-image { background: linear-gradient(135deg, #E8D9B5 0%, #C4A96A 100%); }
+  .curated-card:nth-child(4) .curated-image { background: linear-gradient(135deg, #D9D0E8 0%, #9E8AB0 100%); }
+
+  .curated-card-category {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 0.6rem;
+  }
+
+  .curated-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--deep-wine);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .curated-card-meta {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* QUOTE INTERLUDE */
+  .quote-interlude {
+    padding: 4rem;
+    background: var(--cream);
+    text-align: center;
+    border-top: 0.5px solid var(--dusty-rose);
+    border-bottom: 0.5px solid var(--dusty-rose);
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    line-height: 0.5;
+    color: var(--dusty-rose);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep-wine);
+    max-width: 60ch;
+    margin: 0 auto 1rem;
+    line-height: 1.4;
+  }
+
+  .quote-attribution {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mauve);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-charcoal);
+    padding: 3.5rem 4rem 2rem;
+    color: var(--cream);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(250,247,242,0.12);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(250,247,242,0.45);
+  }
+
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-links li {
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.45);
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .footer-links li:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(250,247,242,0.25);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-bottom-links li { cursor: pointer; }
+
+  /* Subtle entry animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text-side > * {
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-excerpt { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li>Soft Living</li>
+    <li>Wellness</li>
+    <li>Beauty</li>
+    <li>Fashion</li>
+  </ul>
+
+  <div class="nav-logo">
+    Meredith
+    <span>Magazine</span>
+  </div>
+
+  <div class="nav-right">
+    <span>Soul Food</span>
+    <span style="color:var(--dusty-rose)">·</span>
+    <span>Subscribe</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text-side">
+    <div class="hero-eyebrow">Summer 2025 · Issue No. 4</div>
+    <h1 class="hero-title">
+      On <em>Creating</em> a Life<br>
+      That Feels<br>
+      Gentle Again
+    </h1>
+    <p class="hero-excerpt">
+      In a world that glorifies the relentless, we are choosing something quieter — a life built not on speed, but on intention. On softness that doesn't shrink, but grounds.
+    </p>
+    <div class="hero-cta">
+      <span class="hero-cta-line"></span>
+      Read this issue
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <div class="hero-image-placeholder">
+      <blockquote class="hero-image-quote">
+        "True softness is not weakness — it is the most deliberate kind of strength."
+      </blockquote>
+    </div>
+    <div class="issue-tag">Cover Story</div>
+  </div>
+</section>
+
+<!-- PILLARS STRIP -->
+<div class="pillars-strip">
+  <div class="pillar-item active">Soft Living</div>
+  <div class="pillar-item">Soul Food</div>
+  <div class="pillar-item">Wellness</div>
+  <div class="pillar-item">Beauty</div>
+  <div class="pillar-item">Fashion</div>
+  <div class="pillar-item">Lifestyle</div>
+  <div class="pillar-item">The Meredith Woman</div>
+</div>
+
+<!-- FEATURE GRID -->
+<section class="feature-section">
+  <div class="section-label">Featured this issue</div>
+
+  <div class="feature-grid">
+    <!-- Large card -->
+    <div class="feature-card large">
+      <div class="card-category">Soft Living</div>
+      <h2 class="card-title">The Art of a Soft Morning — How the First Hour Shapes Your Entire Day</h2>
+      <p class="card-excerpt">Before the world asks anything of you, there is a moment. A stillness that belongs entirely to you.</p>
+      <div class="card-read-more">Read more</div>
+    </div>
+
+    <!-- Small cards -->
+    <div class="feature-card">
+      <div class="small-image-placeholder"></div>
+      <div class="card-category">Wellness</div>
+      <h3 class="card-title">What Your Body Needs When You Are Tired All the Time</h3>
+      <p class="card-excerpt">Rest is not a reward. It is a necessity your body has been quietly requesting.</p>
+      <div class="card-read-more">Read more</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="small-image-placeholder" style="background: linear-gradient(135deg, #D4E0D4 0%, #8A9E8A 100%);"></div>
+      <div class="card-category">Beauty</div>
+      <h3 class="card-title">Simple Skincare Rituals That Change How You Feel</h3>
+      <p class="card-excerpt">Beauty is not a performance. It is the quiet ceremony of caring for yourself.</p>
+      <div class="card-read-more">Read more</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="small-image-placeholder" style="background: linear-gradient(135deg, #E8D9B5 0%, #C4A96A 100%);"></div>
+      <div class="card-category">Fashion</div>
+      <h3 class="card-title">How Soft Women Dress Without Trying Too Hard</h3>
+      <p class="card-excerpt">Elegance is never loud. It is the quiet confidence of a woman who knows herself.</p>
+      <div class="card-read-more">Read more</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="small-image-placeholder" style="background: linear-gradient(135deg, #D9D0E8 0%, #9E8AB0 100%);"></div>
+      <div class="card-category">Lifestyle</div>
+      <h3 class="card-title">Traveling Slowly — Choosing Experience Over Rush</h3>
+      <p class="card-excerpt">The most beautiful journeys are not the farthest ones, but the ones you were fully present for.</p>
+      <div class="card-read-more">Read more</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE INTERLUDE -->
+<div class="quote-interlude">
+  <span class="quote-mark">"</span>
+  <p class="quote-text">She is not building a highlight reel. She is building a life she does not need to escape from.</p>
+  <div class="quote-attribution">The Meredith Woman</div>
+</div>
+
+<!-- SOUL FOOD SECTION -->
+<section class="soul-section">
+  <div class="soul-left">
+    <div class="overline">Soul Food</div>
+    <h2 class="soul-title">A <em>quiet</em> walk<br>with God in<br>the everyday</h2>
+    <p class="soul-body">
+      Faith is not only found in formal spaces. It lives in the pause before you speak, in the gratitude before you eat, in the stillness you protect in the morning. Meredith's Soul Food column is where we explore what it means to walk gently with God — not just on Sundays, but in the full texture of your everyday life.
+    </p>
+    <div class="soul-cta">Enter Soul Food →</div>
+  </div>
+
+  <div class="soul-right">
+    <div class="soul-article">
+      <div class="soul-article-number">01</div>
+      <div class="soul-article-title">Learning to Be Still With God</div>
+      <div class="soul-article-meta">Devotional · 6 min read</div>
+    </div>
+    <div class="soul-article">
+      <div class="soul-article-number">02</div>
+      <div class="soul-article-title">When God Is Quiet: Trusting Without Noise</div>
+      <div class="soul-article-meta">Reflection · 5 min read</div>
+    </div>
+    <div class="soul-article">
+      <div class="soul-article-number">03</div>
+      <div class="soul-article-title">Softness as a Spiritual Practice</div>
+      <div class="soul-article-meta">Essay · 8 min read</div>
+    </div>
+    <div class="soul-article">
+      <div class="soul-article-number">04</div>
+      <div class="soul-article-title">Inviting God Into Your Everyday Life</div>
+      <div class="soul-article-meta">Devotional · 4 min read</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURATED SECTION -->
+<section class="curated-section">
+  <div class="section-label">From the archives</div>
+  <div class="curated-grid">
+    <div class="curated-card">
+      <div class="curated-image"></div>
+      <div class="curated-card-category">Soft Living</div>
+      <div class="curated-card-title">Creating a Home That Feels Like Peace</div>
+      <div class="curated-card-meta">8 min read</div>
+    </div>
+    <div class="curated-card">
+      <div class="curated-image"></div>
+      <div class="curated-card-category">Wellness</div>
+      <div class="curated-card-title">Rest as a Form of Discipline</div>
+      <div class="curated-card-meta">5 min read</div>
+    </div>
+    <div class="curated-card">
+      <div class="curated-image"></div>
+      <div class="curated-card-category">Fashion</div>
+      <div class="curated-card-title">Building a Wardrobe That Feels Like You</div>
+      <div class="curated-card-meta">7 min read</div>
+    </div>
+    <div class="curated-card">
+      <div class="curated-image"></div>
+      <div class="curated-card-category">Identity</div>
+      <div class="curated-card-title">Confidence Without Hardness</div>
+      <div class="curated-card-meta">6 min read</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-overline">Join the community</div>
+  <h2 class="newsletter-title">A Quiet Moment, Delivered to You</h2>
+  <p class="newsletter-subtitle">Join a community of women choosing a softer, more intentional way to live. Every letter is written like a note from a trusted friend.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Meredith</div>
+      <p class="footer-tagline">A global digital publication for women who believe life is not meant to be rushed, hardened, or lived on edge. A sanctuary disguised as a magazine.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Read</div>
+      <ul class="footer-links">
+        <li>Soft Living</li>
+        <li>Soul Food</li>
+        <li>Wellness</li>
+        <li>Beauty</li>
+        <li>Fashion & Style</li>
+        <li>Lifestyle</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Discover</div>
+      <ul class="footer-links">
+        <li>The Meredith Woman</li>
+        <li>About Meredith</li>
+        <li>Partner with Us</li>
+        <li>Newsletter</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow</div>
+      <ul class="footer-links">
+        <li>Instagram</li>
+        <li>Pinterest</li>
+        <li>Newsletter</li>
+        <li>Podcast</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Meredith Magazine · All rights reserved</span>
+    <ul class="footer-bottom-links">
+      <li>Privacy</li>
+      <li>Terms</li>
+      <li>Advertise</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.pillar-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.pillar-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
